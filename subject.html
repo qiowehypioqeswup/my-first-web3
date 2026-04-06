@@ -48,28 +48,61 @@
   </article>
   <section id="order-area">
   <hr>
-  <h2>📦 온라인 주문하기</h2>
+  <h2> 온라인 주문하기</h2>
   <form>
-    <div class="input-group">
-      <label>주문자 성함</label>
-      <input type="text" placeholder="실명을 입력하세요">
-    </div>
+   <div class="input-row">
+  <div class="input-group">
+    <label>주문자 성함</label>
+    <input type="text" id="userName" placeholder="실명을 입력하세요">
+  </div>
 
-    <div class="input-group">
-      <label>배송 방식 선택</label> 
-      <select>
-        <option>일반 택배 (3,000원)</option>
-        <option>신선 새벽 배송 (5,000원)</option>
-        <option>광주 로컬푸드 매장 픽업 (무료)</option>
-      </select>
-    </div>
+  <div class="input-group">
+    <label>연락처</label>
+    <input type="text" id="userPhone" placeholder="010-0000-0000">
+  </div>
+</div>
+    <select id="deliveryFee">
+  <option value="3000">일반 택배 (3,000원)</option>
+  <option value="5000">신선 새벽 배송 (5,000원)</option>
+  <option value="0">광주 롯데푸드 매장 픽업 (무료)</option>
+</select>
+    
 
     <div class="input-group">
       <label>배송 메시지</label>
       <textarea placeholder="부재 시 문 앞에 놓아주세요"></textarea>
     </div>
 
-    <button type="submit">지금 바로 주문 완료</button>
+   <button type="button" class="order-btn" onclick="processOrder()">지금 바로 주문 완료</button>
+   <div id="receipt" class="receipt-box">
+</div>
+    <script>
+  function processOrder() {
+    let name = document.getElementById("userName").value; // 
+    let phone = document.getElementById("userPhone").value; // 
+
+    // 1. 배송비 가져오기 및 '숫자'로 변환 (마번의 안전 쓰기!)
+    let feeValue = document.getElementById("deliveryFee").value;
+    let deliveryFee = Number(feeValue);
+
+    // 2. 총 금액 계산 (상품 가격 15,000원 + 배송비)
+    let productPrice = 15000;
+    let totalPrice = productPrice + deliveryFee;
+
+    // 3. 영수증 상자에 계산된 금액 출력하기
+    let receipt = document.getElementById("receipt");
+    receipt.innerHTML = `
+        <h3>주문 확인 영수증</h3>
+        <p><strong>주문자:</strong> ${name} 님</p>
+        <p><strong>상품 가격:</strong> ${productPrice.toLocaleString()}원</p>
+        <p><strong>배송비:</strong> ${deliveryFee.toLocaleString()}원</p>
+        <hr>
+        <p style="font-size: 1.2em;"><strong>총 결제 금액: <span style="color:red;">${totalPrice.toLocaleString()}원</span></strong></p>
+    `;
+    receipt.style.display = "block";
+}
+  
+</script>
   </form>
 </section>
 </section>
