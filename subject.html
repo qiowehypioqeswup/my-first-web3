@@ -1,110 +1,182 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>농업 포트폴리오 - 전공 탐구</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        #login-box {
+            background-color: #f9f9f9;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            max-width: 400px;
+            margin: 100px auto;
+        }
+        #login-box input {
+            margin: 5px 0;
+            padding: 10px;
+            width: 80%;
+        }
+        #login-box button {
+            padding: 10px 20px;
+            background-color: #2e7d32;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
 </head>
-   <nav>
-        <a href="index.html"target="_blank">홈으로</a> 
-        <a href="subject.html"target="_blank">전공 탐구</a>
-    </nav>
 <body>
-    <section class="agriculture-portfolio">
-  <article class="crop-item">
+    <nav>
+       <a href="index.html">홈으로</a> |
+       <a href="subject.html">전공 탐구</a> |
+       <a href="gallery.html">갤러리</a>
+    </nav>
 
-    <figure class="crop-image">
-      <img src="./20210723_57173.png" alt="직접 재배한 농작물 사진" />
-      <figcaption>본인이 직접 재배한 농작물 실물</figcaption>
-    </figure>
-
-    <div class="crop-details">
-      <h3>농작물 명칭: (내용 입력)</h3>
-
-      <section class="info-block">
-        <h4>🌱 재배 및 생산 특성</h4>
-        <ul>
-          <li><strong>감자:</strong> 감자(감자, potato)는 가지과에 속하는 대표적 구황작물로 남아메리카 페루와 에콰도르 등 안데스산맥 일대가 원산지다. 멕시코가 원산지인 옥수수와 함께 양대 신대륙 작물에 속한다.
-
-땅에서 캐기 때문에 고구마나 당근 같은 뿌리작물로 알기도 하지만 사실은 줄기의 일부로, 이런 것을 식물학적 용어로는 덩이줄기라는 뜻의 괴경이라고 한다..</li>
-          <li><strong>재배 환경:</strong> 시설재배 / 노지재배 등</li>
-        </ul>
-      </section>
-
-      <section class="info-block distribution">
-        <h4>🚚 유통 구조 설계</h4>
-        <div class="step-guide">
-          <span>생산자(나)</span> → <span>로컬푸드 직매장</span> → <span>최종 소비자</span>
+    <main>
+        <div id="login-box" style="text-align: center;">
+            <h2>🔒 시스템 인증이 필요합니다</h2>
+            <input type="text" id="userName" placeholder="사용자 이름" /><br>
+            <input type="password" id="userPw" placeholder="암호 입력" /><br>
+            <button onclick="checkLogin()">입장하기</button>
         </div>
-        <ul>
-          <li><strong>물류 방식:</strong> 저온 유통(Cold Chain) 활용 여부 등</li>
-          <li><strong>판매 전략:</strong> 직거래 / 온라인 마켓 등</li>
-        </ul>
-        <p><a href="https://namu.wiki/w/%EA%B0%90%EC%9E%90"class="my-button">나를 대해 더 알아보기</a></p>
-      </section>
-    </div>
 
-  </article>
-  <section id="order-area">
-  <hr>
-  <h2> 온라인 주문하기</h2>
-  <form>
-   <div class="input-row">
-  <div class="input-group">
-    <label>주문자 성함</label>
-    <input type="text" id="userName" placeholder="실명을 입력하세요">
-  </div>
+        <div id="secret-area" style="display: none;">
+            <div style="text-align: center; padding: 20px;">
+                <h3 style="color: #2e7d32;">👋 <span id="user-display"></span>님, 반갑습니다!</h3>
+            </div>
 
-  <div class="input-group">
-    <label>연락처</label>
-    <input type="text" id="userPhone" placeholder="010-0000-0000">
-  </div>
-</div>
-    <select id="deliveryFee">
-  <option value="3000">일반 택배 (3,000원)</option>
-  <option value="5000">신선 새벽 배송 (5,000원)</option>
-  <option value="0">광주 롯데푸드 매장 픽업 (무료)</option>
-</select>
-    
+            <section class="agriculture-portfolio">
+                <article class="crop-item">
+                    <figure class="crop-image">
+                        <img src="./20210723_57173.png" alt="직접 재배한 농작물 사진" />
+                        <figcaption>본인이 직접 재배한 농작물 실물</figcaption>
+                    </figure>
 
-    <div class="input-group">
-      <label>배송 메시지</label>
-      <textarea placeholder="부재 시 문 앞에 놓아주세요"></textarea>
-    </div>
+                    <div class="crop-details">
+                        <h3>농작물 명칭: 감자</h3>
+                        <section class="info-block">
+                            <h4>🌱 재배 및 생산 특성</h4>
+                            <ul>
+                                <li><strong>감자:</strong> 가지과에 속하는 괴경 작물로, 안데스산맥이 원산지입니다.</li>
+                                <li><strong>재배 환경:</strong> 노지재배</li>
+                            </ul>
+                        </section>
 
-   <button type="button" class="order-btn" onclick="processOrder()">지금 바로 주문 완료</button>
-   <div id="receipt" class="receipt-box">
-</div>
+                        <section class="info-block distribution">
+                            <h4>🚚 유통 구조 설계</h4>
+                            <div class="step-guide">
+                                <span>생산자(나)</span> → <span>로컬푸드 직매장</span> → <span>최종 소비자</span>
+                            </div>
+                            <p><a href="https://namu.wiki/w/%EA%B0%90%EC%9E%90" class="my-button">더 알아보기</a></p>
+                        </section>
+                    </div>
+                </article>
+
+                <section id="order-area">
+                    <hr>
+                    <h2>온라인 주문하기</h2>
+                    <form>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label>주문자 성함</label>
+                                <input type="text" id="orderName" placeholder="실명을 입력하세요">
+                            </div>
+                            <div class="input-group">
+                                <label>연락처</label>
+                                <input type="text" id="userPhone" placeholder="010-0000-0000">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>배송 방식</label> 
+                            <select>
+                                <option>일반 택배 (3,000원)</option>
+                                <option>신선 새벽 배송 (5,000원)</option>
+                                <option>광주 로컬푸드 매장 픽업 (무료)</option>
+                            </select>
+                        </div>
+                        <button type="button" class="order-btn" onclick="processOrder()">지금 바로 주문 완료</button>
+                    </form>
+                </section>
+
+                <hr>
+                <div id="settings" style="margin-top: 30px; padding: 20px; border: 1px solid #ddd; background: #fff;">
+                    <h4>🔑 시스템 보안 설정</h4>
+                    <p style="font-size: 0.9em; color: #666;">보안을 위해 정기적으로 비밀번호를 변경해 주세요.</p>
+                    <input type="password" id="newPw" placeholder="새 비밀번호 입력" />
+                    <button onclick="changePassword()">비밀번호 변경</button>
+                    <button onclick="logout()">로그아웃</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
     <script>
-  function processOrder() {
-    let name = document.getElementById("userName").value; // 
-    let phone = document.getElementById("userPhone").value; // 
+        
+        window.onload = function() {
+            let isLoggedIn = localStorage.getItem("isLoggedIn");
+            let savedName = localStorage.getItem("savedName");
+            if (isLoggedIn === "true") {
+                document.getElementById("login-box").style.display = "none";
+                document.getElementById("secret-area").style.display = "block";
+                document.getElementById("user-display").innerText = savedName;
+            }
+        };
 
-    // 1. 배송비 가져오기 및 '숫자'로 변환 (마번의 안전 쓰기!)
-    let feeValue = document.getElementById("deliveryFee").value;
-    let deliveryFee = Number(feeValue);
+        function checkLogin() {
+            let name = document.getElementById("userName").value;
+            let pw = document.getElementById("userPw").value;
+            let currentPw = localStorage.getItem("userPassword") || "1234";
 
-    // 2. 총 금액 계산 (상품 가격 15,000원 + 배송비)
-    let productPrice = 15000;
-    let totalPrice = productPrice + deliveryFee;
+          
+            if (name === "rama" && pw === currentPw) {
+                localStorage.setItem("isLoggedIn", "true");
+                localStorage.setItem("savedName", name);
+                
+                alert(name + "님, 인증 정보가 저장소에 기록되었습니다.");
+                location.reload(); 
+            } else {
+                alert("이름(rama)을 확인하시거나 암호가 틀렸습니다.");
+            }
+        }
 
-    // 3. 영수증 상자에 계산된 금액 출력하기
-    let receipt = document.getElementById("receipt");
-    receipt.innerHTML = `
-        <h3>주문 확인 영수증</h3>
-        <p><strong>주문자:</strong> ${name} 님</p>
-        <p><strong>상품 가격:</strong> ${productPrice.toLocaleString()}원</p>
-        <p><strong>배송비:</strong> ${deliveryFee.toLocaleString()}원</p>
-        <hr>
-        <p style="font-size: 1.2em;"><strong>총 결제 금액: <span style="color:red;">${totalPrice.toLocaleString()}원</span></strong></p>
-    `;
-    receipt.style.display = "block";
-}
-  
-</script>
-  </form>
-</section>
-</section>
+      
+        function changePassword() {
+            let newPw = document.getElementById("newPw").value;
+           
+            if (newPw.length < 4) {
+                alert("암호는 4자리 이상이어야 합니다.");
+                return;
+            }
+            localStorage.setItem("userPassword", newPw);
+            alert("비밀번호가 변경되었습니다.");
+            document.getElementById("newPw").value = "";
+        }
+
+        function logout() {
+            if (confirm("로그아웃 하시겠습니까?")) {
+                localStorage.removeItem("isLoggedIn");
+                localStorage.removeItem("savedName");
+             
+                location.href = "index.html"; 
+            }
+        }
+
+        
+        function processOrder() {
+            let orderName = document.getElementById('orderName').value;
+            let phone = document.getElementById('userPhone').value;
+
+            if (orderName === "" || phone === "") {
+                alert("⚠️ 성함과 연락처를 모두 입력해 주세요!");
+            } else {
+                alert("🎉 주문이 성공적으로 접수되었습니다!");
+                alert(orderName + "님, 입력하신 번호(" + phone + ")로 문자를 보내드릴게요.");
+            }
+        }
+    </script>
 </body>
 </html>
